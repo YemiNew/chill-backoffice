@@ -31,10 +31,11 @@ async function load(){
  rows(E("purchases"),d.purchases||[],"Aucun achat.",x=>{const r=el("div","item",""),l=el("div","details","");l.append(el("strong","",Number(x.coins).toLocaleString()+" COINS · "+usd(x.amount_usd_cents)),el("div","muted",String(x.amount_xof||"—")+" XOF · "+x.status+" · "+x.provider),el("div","muted",x.user_id+" · "+new Date(x.created_at).toLocaleString()));r.append(l,el("span","",x.status));return r});
  note("Données actualisées.")
 }
-E("loginForm").onsubmit=async e=>{e.preventDefault();E("loginNotice").textContent="Connexion…";const r=await db.auth.signInWithPassword({email:E("email").value,password:E("password").value});if(r.error){E("loginNotice").textContent=r.error.message;return}try{await owner();E("who").textContent=r.data.user.email||"Propriétaire";view(true);await load()}catch(q){await db.auth.signOut();E("loginNotice").textContent=q.message}};
+E("loginForm").onsubmit=async e=>{e.preventDefault();E("loginNotice").textContent="Connexion…";const r=await db.auth.signInWithPassword({email:E("email").value,password:E("password").value});if(r.error){E("loginNotice").textContent=r.error.message;return}try{await owner();E("who").textContent="Xiu Yuan Boss";view(true);await load()}catch(q){await db.auth.signOut();E("loginNotice").textContent=q.message}};
 E("refresh").onclick=()=>load().catch(e=>note(e.message));
 E("editRate").onclick=async()=>{const prev=E("rate").textContent.replace("1 USD = ","").replace(" XOF",""),n=prompt("XOF pour 1 USD",prev==="Non défini"?"":prev);if(n===null)return;try{const q=await db.rpc("owner_set_wallet_fx_rate",{p_xof_per_usd:Number(n.replace(",","."))});if(q.error)throw q.error;await load()}catch(e){note(e.message)}};
 E("logout").onclick=async()=>{await db.auth.signOut();E("who").textContent="";view(false)};
-db.auth.getSession().then(async({data})=>{if(!data.session)return;try{await owner();E("who").textContent=data.session.user.email||"Propriétaire";view(true);await load()}catch{await db.auth.signOut()}});
+db.auth.getSession().then(async({data})=>{if(!data.session)return;try{await owner();E("who").textContent="Xiu Yuan Boss";view(true);await load()}catch{await db.auth.signOut()}});
 </script></body></html>
+
 
