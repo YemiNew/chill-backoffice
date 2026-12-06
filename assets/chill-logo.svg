@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 220" role="img" aria-labelledby="title desc">
+  <title id="title">CHILL</title><desc id="desc">CHILL audio community logo with a glowing sound-wave emblem</desc>
+  <defs>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8ffd5"/><stop offset=".48" stop-color="#54efa9"/><stop offset="1" stop-color="#4ab7a2"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d9adff"/><stop offset="1" stop-color="#9975ec"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="14" y="14" width="190" height="190" rx="54" fill="#1b1423" stroke="url(#mint)" stroke-width="5"/>
+  <circle cx="109" cy="109" r="68" fill="none" stroke="url(#violet)" stroke-width="3" opacity=".42"/>
+  <g fill="none" stroke="url(#mint)" stroke-linecap="round" filter="url(#glow)">
+    <path d="M65 88c-10 12-10 30 0 42" stroke-width="7"/><path d="M82 73c-19 20-19 52 0 72" stroke-width="7"/>
+    <path d="M153 88c10 12 10 30 0 42" stroke-width="7"/><path d="M136 73c19 20 19 52 0 72" stroke-width="7"/>
+    <path d="M109 65v86" stroke-width="9"/><path d="M94 83v50" stroke-width="7"/><path d="M124 83v50" stroke-width="7"/>
+  </g>
+  <circle cx="109" cy="109" r="6" fill="#f3a282"/>
+  <path d="M166 48l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#b5ffdf"/>
+  <text x="238" y="126" fill="url(#mint)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="86" font-weight="900" letter-spacing="10">CHILL</text>
+  <text x="244" y="170" fill="#ded3e9" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="600" letter-spacing="5">LIVE · CONNECT · CHILL</text>
+</svg>
